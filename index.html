@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYX</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Living Twinkling + Shooting Stars Layer -->
+    <canvas id="star-canvas"></canvas>
+
+    <header class="hero">
+      <h1>NYX</h1>
+      <p class="subtitle">discover the soundtrack to your energy.</p>
+      <button id="draw-btn">shuffle &amp; spread cards</button>
+      <p id="pick-hint" class="pick-hint">hover over the spread and trust your intuition to pick a card</p>
+    </header>
+
+    <!-- Curved Fan Spread -->
+    <div class="fan-spread" id="fan-spread"></div>
+
+    <!-- Side-by-Side Reveal Stage -->
+    <main class="reveal-stage is-hidden" id="reveal-stage">
+      <!-- Left: 3D Tarot Card -->
+      <div class="reveal-left">
+        <div class="card-scene" id="card-scene">
+          <div class="tarot-card" id="tarot-card">
+            <div class="card-face card-back">
+              <div class="waite-lattice">
+                <div class="waite-medallion">&#10022; NYX &#10022;</div>
+              </div>
+            </div>
+            <div class="card-face card-front">
+              <p id="card-numeral"></p>
+              <img id="card-image" src="" alt="Tarot Card">
+              <h2 id="card-name"></h2>
+              <p id="card-theme"></p>
+              <p id="card-meaning"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Soundtrack + Constellation -->
+      <div class="reveal-right">
+        <div class="glass-box playlist-box" id="playlist-box">
+          <div class="playlist-header">
+            <p class="box-label">MATCHED SOUNDTRACK</p>
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3 id="playlist-song">Pick a card to reveal your song</h3>
+          <a id="listen-btn" class="listen-btn" href="#" target="_blank">Listen on Spotify &#8599;</a>
+        </div>
+
+        <div class="glass-box constellation-box" id="constellation-box">
+          <p class="box-label">LINKED CONSTELLATION</p>
+          <div class="constellation-layout">
+            <div class="star-map-frame">
+              <svg id="constellation-svg" viewBox="0 0 200 180"></svg>
+            </div>
+            <div class="constellation-text">
+              <h3 id="constellation-name">Aquarius</h3>
+              <p class="constellation-sub">MYTHOLOGY</p>
+              <p id="constellation-myth" class="constellation-copy"></p>
+              <p class="constellation-sub">SYMBOLIC MEANING</p>
+              <p id="constellation-meaning" class="constellation-copy"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Reflection Journal -->
+    <section class="glass-box journal-box is-hidden" id="journal-box">
+      <p class="box-label">REFLECTION JOURNAL</p>
+      <h3 id="reflection-prompt">&ldquo;What quiet truth is asking for your attention today?&rdquo;</h3>
+
+      <div class="journal-controls">
+        <label for="mood-select" class="constellation-sub">CURRENT MOOD:</label>
+        <select id="mood-select" class="mood-select">
+          <option value="Luminous & Hopeful">Luminous &amp; Hopeful</option>
+          <option value="Dreamy & Introspective">Dreamy &amp; Introspective</option>
+          <option value="Grounded & Calm">Grounded &amp; Calm</option>
+          <option value="Warm & Energized">Warm &amp; Energized</option>
+          <option value="Tender & Seeking">Tender &amp; Seeking</option>
+        </select>
+      </div>
+
+      <textarea id="journal-input" rows="3" placeholder="Write your thoughts while your soundtrack plays..."></textarea>
+
+      <div class="journal-footer">
+        <span id="save-status" class="save-status">Saved privately in your browser</span>
+        <button id="save-journal-btn">Save Reflection</button>
+      </div>
+
+      <div id="journal-list" class="journal-list"></div>
+    </section>
+
+    <script src="cardFiles.js"></script>
+    <script src="deck.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
